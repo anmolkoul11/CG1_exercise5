@@ -170,6 +170,8 @@ function setupShaders() {
                 vertexPositionAttrib = // get pointer to vertex shader input
                     gl.getAttribLocation(shaderProgram, "vertexPosition"); 
                 gl.enableVertexAttribArray(vertexPositionAttrib); // input to shader from array
+                var scaleMatrixLoc = gl.getUniformLocation(shaderProgram, "scaleMatrix");
+                gl.uniformMatrix4fv(scaleMatrixLoc, false, scaleMatrix);
             } // end if no shader program link errors
         } // end if no compile errors
     } // end try 
