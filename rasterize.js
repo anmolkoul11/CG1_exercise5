@@ -123,6 +123,12 @@ function setupShaders() {
         0, 0, 1, 0,
         0, 0, 0, 1
     ];
+        var translateMatrix = [
+        1, 0, 0, -1,
+        0, 1, 0, -1,
+        0, 0, 1, 0,
+        0, 0, 0, 1
+    ];
     // define fragment shader in essl using es6 template strings
     var fShaderCode = `
         void main(void) {
@@ -134,9 +140,10 @@ function setupShaders() {
     var vShaderCode = `
         attribute vec3 vertexPosition;
         uniform mat4 scaleMatrix;
-
+        uniform mat4 translateMatrix;
+        
         void main(void) {
-            gl_Position = scaleMatrix * vec4(vertexPosition, 1.0); // use the untransformed position
+            gl_Position = translateMatrix * scaleMatrix * vec4(vertexPosition, 1.0); // use the untransformed position
         }
     `;
     
@@ -172,6 +179,8 @@ function setupShaders() {
                 gl.enableVertexAttribArray(vertexPositionAttrib); // input to shader from array
                 var scaleMatrixLoc = gl.getUniformLocation(shaderProgram, "scaleMatrix");
                 gl.uniformMatrix4fv(scaleMatrixLoc, false, scaleMatrix);
+                var translateMatrixLocation = gl.getUniformLocation(shaderProgram, "translateMatrix");
+                gl.uniformMatrix4fv(translateMatrixLocation, false, translateMatrix);
             } // end if no shader program link errors
         } // end if no compile errors
     } // end try 
