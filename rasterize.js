@@ -117,7 +117,12 @@ function loadTriangles() {
 
 // setup the webGL shaders
 function setupShaders() {
-    
+    var scaleMatrix = [
+        2, 0, 0, 0,
+        0, 2, 0, 0,
+        0, 0, 1, 0,
+        0, 0, 0, 1
+    ];
     // define fragment shader in essl using es6 template strings
     var fShaderCode = `
         void main(void) {
@@ -128,9 +133,10 @@ function setupShaders() {
     // define vertex shader in essl using es6 template strings
     var vShaderCode = `
         attribute vec3 vertexPosition;
+        uniform mat4 scaleMatrix;
 
         void main(void) {
-            gl_Position = vec4(vertexPosition, 1.0); // use the untransformed position
+            gl_Position = scaleMatrix * vec4(vertexPosition, 1.0); // use the untransformed position
         }
     `;
     
