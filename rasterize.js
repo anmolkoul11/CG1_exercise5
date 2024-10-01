@@ -127,7 +127,6 @@ function setupShaders() {
     // define vertex shader in essl using es6 template strings
     var vShaderCode = `
         attribute vec3 vertexPosition;
-        uniform mat4 scaleMatrix;
         mat3 scaleMatrix = mat3(2, 0, 0, 0, 2, 0, 0, 0, 1);
         mat3 translateMatrix = mat3(1, 0, -0.5, 0, 1, -1.3, 0, 0, 1);
         void main(void) {
